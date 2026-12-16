@@ -32,6 +32,11 @@ if not texto:
     aviso("Sem google-services.json: o app vai abrir avisando que falta ligar o Firebase.")
     sys.exit(0)
 d = ler(texto)
+if (not isinstance(d, dict) or "project_info" not in d) and origem.startswith("secret") and os.path.exists("google-services.json"):
+    # o secret está errado, mas tem o arquivo enviado no repositório: usa o arquivo
+    texto = open("google-services.json", encoding="utf-8").read()
+    origem = "arquivo google-services.json"
+    d = ler(texto)
 if not isinstance(d, dict) or "project_info" not in d:
     aviso(f"O {origem} não é um google-services.json válido (tem {len(texto)} caracteres e "
           f"{'começa' if texto.lstrip().startswith('{') else 'não começa'} com chave). "
