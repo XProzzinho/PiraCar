@@ -25,17 +25,20 @@ def ler(texto):
 pacote = sys.argv[1]
 texto = os.environ.get("GSJ", "").strip()
 origem = "secret GOOGLE_SERVICES_JSON"
-if not texto and os.path.exists("google-services.json"):
-    texto = open("google-services.json", encoding="utf-8").read()
-    origem = "arquivo google-services.json"
+# o arquivo pode ter sido enviado na raiz do repositório ou dentro de lib/
+ARQ = next((c for c in ("google-services.json", "lib/google-services.json",
+                        "android/app/google-services.json") if os.path.exists(c)), None)
+if not texto and ARQ:
+    texto = open(ARQ, encoding="utf-8").read()
+    origem = "arquivo " + ARQ
 if not texto:
     aviso("Sem google-services.json: o app vai abrir avisando que falta ligar o Firebase.")
     sys.exit(0)
 d = ler(texto)
-if (not isinstance(d, dict) or "project_info" not in d) and origem.startswith("secret") and os.path.exists("google-services.json"):
+if (not isinstance(d, dict) or "project_info" not in d) and origem.startswith("secret") and ARQ:
     # o secret está errado, mas tem o arquivo enviado no repositório: usa o arquivo
-    texto = open("google-services.json", encoding="utf-8").read()
-    origem = "arquivo google-services.json"
+    texto = open(ARQ, encoding="utf-8").read()
+    origem = "arquivo " + ARQ
     d = ler(texto)
 if not isinstance(d, dict) or "project_info" not in d:
     aviso(f"O {origem} não é um google-services.json válido (tem {len(texto)} caracteres e "
