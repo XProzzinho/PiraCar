@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "464146936909",
+    "project_id": "mundo-do-guel",
+    "storage_bucket": "mundo-do-guel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464146936909:android:0d0c19ad5d9d915ee31804",
+        "android_client_info": {
+          "package_name": "com.mundodoguel.mundo_do_guel_admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD69SO0_mDrukbsKd0iBb9TkeqD4ummx4Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:464146936909:android:dd8fab41b740a8d9e31804",
+        "android_client_info": {
+          "package_name": "com.mundodoguel.mundo_do_guel_tv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD69SO0_mDrukbsKd0iBb9TkeqD4ummx4Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
