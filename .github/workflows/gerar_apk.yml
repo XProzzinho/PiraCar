@@ -81,11 +81,6 @@ jobs:
           }
           cp build/app/outputs/flutter-apk/app-release.apk MundoDoGuel-TV.apk
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: MundoDoGuel-TV
-          path: MundoDoGuel-TV.apk
-
       - name: Publicar download
         uses: softprops/action-gh-release@v2
         with:
